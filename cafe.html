@@ -3,191 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Golden Cafe | KAZ_NFC</title>
-
+<title>GOLDEN CAFE | KAZ_NFC</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #0b0b0b;
-  color: white;
-  min-height: 100vh;
-}
-
-.container {
-  width: 100%;
-  max-width: 440px;
-  margin: auto;
-  padding: 25px 20px;
-}
-
-.logo {
-  text-align: center;
-  color: #d8b66b;
-  font-size: 28px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  margin: 15px 0 8px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #a99a78;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 25px;
-}
-
-.hero {
-  height: 190px;
-  border-radius: 18px;
-  background:
-    linear-gradient(#0005,#0008),
-    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900")
-    center/cover;
-  margin-bottom: 25px;
-}
-
-.welcome {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.welcome h1 {
-  color: #e2c47e;
-  font-size: 25px;
-  margin-bottom: 8px;
-}
-
-.welcome p {
-  color: #aaa;
-  font-size: 14px;
-}
-
-.language {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin-bottom: 22px;
-}
-
-.language button {
-  background: transparent;
-  border: 1px solid #b99752;
-  color: #d9bd7b;
-  padding: 8px 18px;
-  border-radius: 20px;
-}
-
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 19px;
-  background: #171717;
-  border: 1px solid #725d34;
-  border-radius: 13px;
-  color: #e5c77d;
-  text-decoration: none;
-  font-size: 16px;
-  transition: .2s;
-}
-
-.link:hover {
-  background: #292318;
-  transform: translateY(-2px);
-}
-
-.arrow {
-  color: #d9b66f;
-  font-size: 20px;
-}
-
-.footer {
-  text-align: center;
-  margin-top: 35px;
-  color: #8f805e;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#fff;font-family:Arial,sans-serif;padding:24px 16px}
+.container{max-width:430px;margin:auto;text-align:center}
+.logo{color:#d6ad60;font-size:12px;letter-spacing:4px;margin:10px 0 28px}
+h1{font-size:32px;letter-spacing:3px;color:#d6ad60;margin-bottom:12px}
+.subtitle{color:#aaa;font-size:14px;margin-bottom:24px}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:16px;margin-bottom:25px}
+.lang{margin-bottom:22px}
+.lang button{background:transparent;color:#d6ad60;border:1px solid #d6ad60;padding:8px 16px;border-radius:20px;margin:0 4px}
+.actions{display:flex;flex-direction:column;gap:13px}
+.actions a{display:block;text-decoration:none;background:#d6ad60;color:#080808;padding:16px;border-radius:10px;font-weight:bold}
+.actions a:hover{background:#f0d397}
+footer{margin-top:35px;color:#777;font-size:11px;letter-spacing:2px}
 </style>
 </head>
-
 <body>
 <div class="container">
+  <div class="logo">KAZ_NFC PRESENTS</div>
+  <h1 id="cafeName">GOLDEN CAFE</h1>
+  <p class="subtitle" id="welcome">Қош келдіңіз! Бізге келгеніңізге қуаныштымыз.</p>
 
-  <div class="logo">GOLDEN CAFE</div>
-  <div class="subtitle">TASTE • QUALITY • COMFORT</div>
+  <img class="photo"
+  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900"
+  alt="Cafe">
 
-  <div class="hero"></div>
-
-  <div class="welcome">
-    <h1>Қош келдіңіз!</h1>
-    <p>Добро пожаловать!</p>
+  <div class="lang">
+    <button onclick="setLang('kk')">ҚАЗ</button>
+    <button onclick="setLang('ru')">РУС</button>
   </div>
 
-  <div class="language">
-    <button onclick="setLanguage('kk')">ҚАЗ</button>
-    <button onclick="setLanguage('ru')">РУС</button>
+  <div class="actions">
+    <a id="instagram" href="#" target="_blank">Instagram</a>
+    <a id="tiktok" href="#" target="_blank">TikTok</a>
+    <a id="maps" href="#" target="_blank">2GIS</a>
+    <a id="review" href="#" target="_blank">Пікір қалдыру</a>
+    <a id="menu" href="#" target="_blank">Мәзір</a>
   </div>
 
-  <div class="links">
-
-    <a class="link" href="#" id="instagram">
-      <span>Instagram</span>
-      <span class="arrow">↗️</span>
-    </a>
-
-    <a class="link" href="#" id="tiktok">
-      <span>TikTok</span>
-      <span class="arrow">↗️</span>
-    </a>
-
-    <a class="link" href="#" id="gis">
-      <span>2GIS</span>
-      <span class="arrow">↗️</span>
-    </a>
-
-    <a class="link" href="#" id="review">
-      <span id="reviewText">Пікір қалдыру</span>
-      <span class="arrow">↗️</span>
-    </a>
-
-    <a class="link" href="#" id="menu">
-      <span id="menuText">Мәзір</span>
-      <span class="arrow">↗️</span>
-    </a>
-
-  </div>
-
-  <div class="footer">
-    POWERED BY KAZ_NFC
-  </div>
-
+  <footer>POWERED BY KAZ_NFC</footer>
 </div>
 
 <script>
-function setLanguage(lang) {
-  if (lang === "kk") {
-    document.getElementById("reviewText").textContent = "Пікір қалдыру";
-    document.getElementById("menuText").textContent = "Мәзір";
-  } else {
-    document.getElementById("reviewText").textContent = "Оставить отзыв";
-    document.getElementById("menuText").textContent = "Меню";
-  }
+const settings = {
+  name: "GOLDEN CAFE",
+  instagram: "#",
+  tiktok: "#",
+  maps: "#",
+  review: "#",
+  menu: "#"
+};
+
+document.getElementById("cafeName").textContent = settings.name;
+document.getElementById("instagram").href = settings.instagram;
+document.getElementById("tiktok").href = settings.tiktok;
+document.getElementById("maps").href = settings.maps;
+document.getElementById("review").href = settings.review;
+document.getElementById("menu").href = settings.menu;
+
+function setLang(lang) {
+  const kk = lang === "kk";
+  document.getElementById("welcome").textContent =
+    kk ? "Қош келдіңіз! Бізге келгеніңізге қуаныштымыз." :
+         "Добро пожаловать! Рады видеть вас.";
+  document.getElementById("review").textContent =
+    kk ? "Пікір қалдыру" : "Оставить отзыв";
+  document.getElementById("menu").textContent =
+    kk ? "Мәзір" : "Меню";
 }
 </script>
-
 </body>
 </html>

@@ -272,3 +272,16 @@ img.image-error { object-fit: contain; padding: 18px; opacity: .75; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .fade-in-section { opacity: 1; transform: none; }
 }
+
+/* KAZ_NFC — исправление видимости секций */
+.fade-in-section {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+.fade-in-section.visible {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}

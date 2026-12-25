@@ -1,140 +1,211 @@
+
 <!DOCTYPE html>
-<html lang="kk">
+<html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KAZ_NFC | Smart Business</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#080808;color:#fff}
-header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;position:sticky;top:0;background:#080808;z-index:10}
-.logo{font-size:27px;font-weight:bold;color:#d4af37;letter-spacing:2px}
-nav{display:flex;gap:25px}
-nav a{color:#ddd;text-decoration:none;font-size:14px}
-nav a:hover{color:#d4af37}
-.hero{min-height:85vh;padding:100px 8%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at center,#29200b 0%,#080808 65%)}
-.tag{color:#d4af37;letter-spacing:4px;font-size:12px;margin-bottom:25px}
-.hero h1{font-size:clamp(42px,8vw,82px);line-height:1.1;margin-bottom:25px}
-.hero h1 span{color:#d4af37}
-.hero p{color:#aaa;font-size:18px;max-width:600px;line-height:1.7;margin-bottom:35px}
-.btn{display:inline-block;background:#d4af37;color:#080808;padding:16px 30px;border-radius:5px;text-decoration:none;font-weight:bold;transition:.3s}
-.btn:hover{background:#f0cf62;transform:translateY(-3px)}
-section.content{padding:90px 8%}
-.section-title{text-align:center;margin-bottom:50px}
-.section-title h2{font-size:36px;margin-bottom:15px}
-.section-title p{color:#999}
-.gold{color:#d4af37}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-.card{background:#111;border:1px solid #292929;border-radius:10px;padding:32px 25px;transition:.3s}
-.card:hover{border-color:#d4af37;transform:translateY(-5px)}
-.card .number{color:#d4af37;font-size:14px;letter-spacing:2px;margin-bottom:25px}
-.card h3{font-size:21px;margin-bottom:15px}
-.card p{color:#999;line-height:1.7;font-size:14px}
-.about{background:#101010}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px}
-.step{border-left:2px solid #d4af37;padding:10px 20px}
-.step h3{margin-bottom:12px}
-.step p{color:#999;line-height:1.6;font-size:14px}
-.contact{text-align:center;background:linear-gradient(180deg,#080808,#1b1608)}
-.contact p{color:#aaa;margin:20px 0 30px;line-height:1.7}
-footer{padding:28px 8%;text-align:center;border-top:1px solid #292929;color:#777;font-size:13px}
-@media(max-width:600px){
-header{padding:18px 5%;flex-direction:column;gap:17px}
-nav{gap:15px}
-nav a{font-size:12px}
-section.content{padding:65px 6%}
-.hero{min-height:75vh;padding:70px 6%}
-.section-title h2{font-size:29px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="KAZ_NFC — современные цифровые NFC и QR решения для бизнеса.">
+  <title>KAZ_NFC — Цифровые NFC-решения для бизнеса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
+  <!-- Мобильное меню -->
+  <nav id="mobileMenu" class="mobile-menu" aria-label="Мобильная навигация" aria-hidden="true">
+    <ul>
+      <li><a href="#about" data-i18n="navAbout">О KAZ_NFC</a></li>
+      <li><a href="#solutions" data-i18n="navSolutions">Наши решения</a></li>
+      <li><a href="#how" data-i18n="navHow">Как это работает</a></li>
+      <li><a href="#advantages" data-i18n="navAdvantages">Преимущества</a></li>
+      <li><a href="#audience" data-i18n="navAudience">Для кого</a></li>
+      <li><a href="#demo" data-i18n="navDemo">Демонстрация</a></li>
+      <li><a href="#contacts" data-i18n="navContacts">Контакты</a></li>
+      <li class="lang-switch">
+        <button type="button" id="langKz" lang="kk">Қазақша</button>
+        <button type="button" id="langRu" lang="ru">Русский</button>
+      </li>
+    </ul>
+  </nav>
 
-<header>
-<div class="logo">KAZ_NFC</div>
-<nav>
-<a href="#home">Басты бет</a>
-<a href="#services">Қызметтер</a>
-<a href="#about">Артықшылықтар</a>
-<a href="#contact">Байланыс</a>
-</nav>
-</header>
+  <!-- Шапка -->
+  <header>
+    <div class="container header-container">
+      <a class="logo-link" href="#hero" aria-label="KAZ_NFC — на главную">
+        <img src="assets/logo.svg" alt="KAZ_NFC" class="logo" data-fallback-alt="Логотип KAZ_NFC">
+      </a>
+      <nav class="desktop-menu" aria-label="Основная навигация">
+        <a href="#about" data-i18n="navAbout">О KAZ_NFC</a>
+        <a href="#solutions" data-i18n="navSolutions">Наши решения</a>
+        <a href="#how" data-i18n="navHow">Как это работает</a>
+        <a href="#advantages" data-i18n="navAdvantages">Преимущества</a>
+        <a href="#audience" data-i18n="navAudience">Для кого</a>
+        <a href="#demo" data-i18n="navDemo">Демонстрация</a>
+        <a href="#contacts" data-i18n="navContacts">Контакты</a>
+        <div class="language-controls">
+          <button type="button" id="langSwitcher" class="lang-btn" aria-label="Сменить язык">Қазақша</button>
+        </div>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Открыть меню" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 
-<section class="hero" id="home">
-<div class="tag">SMART BUSINESS SOLUTIONS</div>
-<h1>БИЗНЕСІҢДІ<br><span>ЖАҢА ДЕҢГЕЙГЕ</span><br>КӨТЕР</h1>
-<p>NFC және QR технологиялары арқылы клиенттеріңе ыңғайлы әрі заманауи қызмет ұсын.</p>
-<a href="#services" class="btn">Қызметтерді көру</a>
-</section>
+  <!-- Главный экран -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-container">
+        <div class="hero-text">
+          <img src="assets/logo.svg" alt="KAZ_NFC" class="hero-logo" data-fallback-alt="Логотип KAZ_NFC">
+          <h1 data-i18n="heroTitle">Ваш бизнес. На одно касание ближе</h1>
+          <p class="subtitle" data-i18n="heroSubtitle">Современные цифровые NFC и QR решения для вашего заведения</p>
+          <a href="#solutions" class="btn gold-gradient" data-i18n="heroButton">Посмотреть возможности</a>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/nfc-mockup.png" alt="NFC-табличка KAZ_NFC" class="nfc-mockup" data-fallback-alt="Изображение NFC-таблички">
+        </div>
+      </div>
+    </section>
 
-<section class="content" id="services">
-<div class="section-title">
-<div class="tag">БІЗДІҢ ҚЫЗМЕТТЕР</div>
-<h2>Ақылды <span class="gold">шешімдер</span></h2>
-<p>Бизнеске арналған заманауи технологиялар</p>
-</div>
-<div class="cards">
-<div class="card">
-<div class="number">01 / NFC</div>
-<h3>NFC визиткалар</h3>
-<p>Бір жанасу арқылы байланыс ақпаратыңызды бөлісіңіз.</p>
-</div>
-<div class="card">
-<div class="number">02 / NFC + QR</div>
-<h3>NFC және QR стендтер</h3>
-<p>Клиенттерге пікір қалдыруға, әлеуметтік желілерге өтуге мүмкіндік беріңіз.</p>
-</div>
-<div class="card">
-<div class="number">03 / DIGITAL</div>
-<h3>Digital Profile</h3>
-<p>Барлық маңызды сілтемелеріңіз бір жерде жинақталады.</p>
-</div>
-</div>
-</section>
+    <!-- О KAZ_NFC -->
+    <section class="about" id="about">
+      <div class="container fade-in-section">
+        <div class="about-grid">
+          <article>
+            <h2 data-i18n="aboutTitle1">Что такое NFC?</h2>
+            <p data-i18n="aboutText1">NFC — это технология беспроводной передачи данных между устройствами на коротких расстояниях. Просто поднесите телефон к табличке — и мгновенно получите нужную информацию.</p>
+          </article>
+          <article>
+            <h2 data-i18n="aboutTitle2">Как работает технология?</h2>
+            <p data-i18n="aboutText2">В NFC-табличку встроен чип. Гость прикладывает смартфон или сканирует QR-код — открывается цифровая страница вашего заведения без приложения и лишних действий.</p>
+          </article>
+          <article>
+            <h2 data-i18n="aboutTitle3">Почему это удобно для бизнеса?</h2>
+            <p data-i18n="aboutText3">Технологии KAZ_NFC дают быстрый и стильный способ показать меню, контакты, соцсети, собрать отзывы — всё одним касанием для клиента.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section class="content about" id="about">
-<div class="section-title">
-<div class="tag">ҚАЛАЙ ЖҰМЫС ІСТЕЙДІ?</div>
-<h2>Үш қарапайым <span class="gold">қадам</span></h2>
-</div>
-<div class="steps">
-<div class="step">
-<h3>01. Жақындату</h3>
-<p>Клиент телефонын NFC картасына немесе стендке жақындатады.</p>
-</div>
-<div class="step">
-<h3>02. Ашу</h3>
-<p>Телефонда арнайы парақша немесе QR сілтемесі ашылады.</p>
-</div>
-<div class="step">
-<h3>03. Пайдалану</h3>
-<p>Клиент қажетті ақпаратқа бірден қол жеткізеді.</p>
-</div>
-</div>
-</section>
+    <!-- Наши решения -->
+    <section class="solutions" id="solutions">
+      <div class="container fade-in-section">
+        <h2 data-i18n="solutionsTitle">Наши решения</h2>
+        <div class="solution-cards">
+          <article class="solution-card"><span class="solution-icon gold-gradient-bg" aria-hidden="true"></span><h3 data-i18n="solutionNfc">NFC-таблички</h3></article>
+          <article class="solution-card"><span class="solution-icon qr gold-gradient-bg" aria-hidden="true"></span><h3 data-i18n="solutionQr">QR-коды</h3></article>
+          <article class="solution-card"><span class="solution-icon menu gold-gradient-bg" aria-hidden="true"></span><h3 data-i18n="solutionMenu">Меню</h3></article>
+          <article class="solution-card"><span class="solution-icon instagram gold-gradient-bg" aria-hidden="true"></span><h3>Instagram</h3></article>
+          <article class="solution-card"><span class="solution-icon tiktok gold-gradient-bg" aria-hidden="true"></span><h3>TikTok</h3></article>
+          <article class="solution-card"><span class="solution-icon gis gold-gradient-bg" aria-hidden="true"></span><h3>2GIS</h3></article>
+          <article class="solution-card"><span class="solution-icon review gold-gradient-bg" aria-hidden="true"></span><h3 data-i18n="solutionReviews">Отзывы</h3></article>
+          <article class="solution-card"><span class="solution-icon wifi gold-gradient-bg" aria-hidden="true"></span><h3>Wi-Fi</h3></article>
+          <article class="solution-card"><span class="solution-icon contacts gold-gradient-bg" aria-hidden="true"></span><h3 data-i18n="solutionContacts">Контакты</h3></article>
+        </div>
+      </div>
+    </section>
 
-<section class="content contact" id="contact">
-    <div class="tag">KAZ_NFC</div>
+    <!-- Как это работает -->
+    <section class="how" id="how">
+      <div class="container fade-in-section">
+        <h2 data-i18n="howTitle">Как это работает</h2>
+        <div class="steps">
+          <article class="step"><span class="step-number gold-gradient-border">1</span><p data-i18n="step1">Клиент подносит телефон к NFC-табличке или сканирует QR-код</p></article>
+          <article class="step"><span class="step-number gold-gradient-border">2</span><p data-i18n="step2">На экране открывается цифровая страница</p></article>
+          <article class="step"><span class="step-number gold-gradient-border">3</span><p data-i18n="step3">Посетитель выбирает интересующий раздел (меню, соцсети, Wi-Fi, отзывы)</p></article>
+        </div>
+      </div>
+    </section>
 
-    <h2>Бизнесіңді бүгіннен <span class="gold">дамыт!</span></h2>
+    <!-- Преимущества -->
+    <section class="advantages" id="advantages">
+      <div class="container fade-in-section">
+        <h2 data-i18n="advantagesTitle">Преимущества</h2>
+        <div class="adv-list">
+          <div class="adv-item gold-border" data-i18n="adv1">Удобство для посетителей</div>
+          <div class="adv-item gold-border" data-i18n="adv2">Современный имидж</div>
+          <div class="adv-item gold-border" data-i18n="adv3">Быстрый доступ к информации</div>
+          <div class="adv-item gold-border" data-i18n="adv4">Без скачивания приложений</div>
+          <div class="adv-item gold-border" data-i18n="adv5">Информация всегда актуальна</div>
+        </div>
+      </div>
+    </section>
 
-    <p>Заманауи NFC және QR шешімдерімен бизнесіңді жаңарт.</p>
+    <!-- Для кого -->
+    <section class="audience" id="audience">
+      <div class="container fade-in-section">
+        <h2 data-i18n="audienceTitle">Для кого?</h2>
+        <div class="audience-list">
+          <div class="aud-item gold-gradient-bg" data-i18n="audCafe">Кафе</div>
+          <div class="aud-item gold-gradient-bg" data-i18n="audRestaurant">Рестораны</div>
+          <div class="aud-item gold-gradient-bg" data-i18n="audCanteen">Столовые</div>
+          <div class="aud-item gold-gradient-bg" data-i18n="audBarber">Барбершопы</div>
+          <div class="aud-item gold-gradient-bg" data-i18n="audBeauty">Салоны красоты</div>
+          <div class="aud-item gold-gradient-bg" data-i18n="audShop">Магазины</div>
+        </div>
+      </div>
+    </section>
 
-    <a href="https://wa.me/77477771452"
-       class="btn"
-       target="_blank">
-       WhatsApp арқылы байланысу
-    </a>
+    <!-- Демонстрация -->
+    <section class="demo" id="demo">
+      <div class="container fade-in-section">
+        <h2 data-i18n="demoTitle">Демонстрация</h2>
+        <div class="demo-cards">
+          <article class="demo-card">
+            <img src="assets/demo1.png" alt="Пример цифрового меню" data-fallback-alt="Пример цифрового меню">
+            <div class="demo-info"><h4 data-i18n="demoMenu">Цифровое меню</h4><a href="assets/demo1.png" class="btn demo-btn" target="_blank" rel="noopener" data-i18n="openDemo">Открыть</a></div>
+          </article>
+          <article class="demo-card">
+            <img src="assets/demo2.png" alt="Пример страницы Instagram" data-fallback-alt="Пример страницы Instagram">
+            <div class="demo-info"><h4>Instagram</h4><a href="assets/demo2.png" class="btn demo-btn" target="_blank" rel="noopener" data-i18n="openDemo">Открыть</a></div>
+          </article>
+          <article class="demo-card">
+            <img src="assets/demo3.png" alt="Пример страницы отзывов" data-fallback-alt="Пример страницы отзывов">
+            <div class="demo-info"><h4 data-i18n="demoReviews">Отзывы клиентов</h4><a href="assets/demo3.png" class="btn demo-btn" target="_blank" rel="noopener" data-i18n="openDemo">Открыть</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <br><br>
+    <!-- Контакты -->
+    <section class="contacts" id="contacts">
+      <div class="container fade-in-section">
+        <h2 data-i18n="contactsTitle">Связаться с нами</h2>
+        <div class="contacts-list">
+          <a href="#" id="whatsappContact" class="btn contacts-btn whatsapp-btn gold-gradient" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="#" id="instagramContact" class="btn contacts-btn instagram-btn gold-gradient" target="_blank" rel="noopener">Instagram</a>
+          <a href="#orderNfc" class="btn contacts-btn order-btn gold-gradient" data-i18n="orderButton">Заказать NFC-табличку</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <a href="#home" class="btn">Жоғарыға оралу</a>
-</section>
+  <!-- Модальное окно заказа -->
+  <div id="modalOrder" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть окно">&times;</button>
+      <h3 id="modalTitle" data-i18n="modalTitle">Заявка на NFC-табличку</h3>
+      <form id="orderForm">
+        <label class="visually-hidden" for="orderName" data-i18n="nameLabel">Ваше имя</label>
+        <input id="orderName" name="name" type="text" autocomplete="name" placeholder="Ваше имя" data-i18n-placeholder="namePlaceholder" required maxlength="80">
+        <label class="visually-hidden" for="orderPhone" data-i18n="phoneLabel">Телефон для связи</label>
+        <input id="orderPhone" name="phone" type="tel" autocomplete="tel" placeholder="Телефон для связи" data-i18n-placeholder="phonePlaceholder" required maxlength="30">
+        <label class="visually-hidden" for="orderBusiness" data-i18n="businessLabel">Название заведения</label>
+        <input id="orderBusiness" name="business" type="text" placeholder="Название заведения" data-i18n-placeholder="businessPlaceholder" required maxlength="100">
+        <button type="submit" class="btn gold-gradient" data-i18n="sendRequest">Перейти в WhatsApp</button>
+      </form>
+      <p id="orderStatus" class="order-status" role="status" aria-live="polite"></p>
+    </div>
+  </div>
 
-<footer>
-<p>© 2026 KAZ_NFC. Барлық құқықтар қорғалған.</p>
-</footer>
-
+  <footer>
+    <div class="container">
+      <span>&copy; <span id="year"></span> KAZ_NFC. <span data-i18n="rights">Все права защищены.</span></span>
+    </div>
+  </footer>
 </body>
 </html>

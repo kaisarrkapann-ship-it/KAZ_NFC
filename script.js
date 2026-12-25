@@ -1,275 +1,349 @@
+const KAZ_NFC_CONFIG = {
+  whatsappNumber: 'УКАЖИТЕ_НОМЕР',
+  instagramUrl: 'https://instagram.com/yourprofile'
+};
 
-/* KAZ_NFC — основной стиль */
-:root {
-  --bg-black: #080808;
-  --gold: #D6AD60;
-  --gold-light: #FFD387;
-  --white: #fff;
-  --grey: #888;
-  --grey-dark: #222;
-  --gold-gradient: linear-gradient(92deg,#D6AD60,#FFD387 60%,#D6AD60);
-  --header-height: 70px;
-}
+document.addEventListener('DOMContentLoaded', () => {
+  const body = document.body;
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const modal = document.getElementById('modalOrder');
+  const modalClose = document.getElementById('modalClose');
+  const orderForm = document.getElementById('orderForm');
+  const orderStatus = document.getElementById('orderStatus');
 
-* { box-sizing: border-box; }
-html {
-  margin: 0;
-  padding: 0;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 16px);
-}
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Montserrat', 'Arial', sans-serif;
-  background: var(--bg-black);
-  color: var(--white);
-  -webkit-tap-highlight-color: transparent;
-  overflow-x: clip;
-}
-body.menu-open, body.modal-open { overflow: hidden; }
-img { max-width: 100%; }
-button, input { font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
-.container { width: min(1200px, 100%); margin: 0 auto; padding: 0 24px; }
+  // Мобильное меню
+  function closeMenu() {
+    if (!mobileMenu || !hamburgerBtn) return;
+    mobileMenu.classList.remove('active');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
+    hamburgerBtn.setAttribute('aria-label', 'Открыть меню');
+    body.classList.remove('menu-open');
+  }
 
-header {
-  background: rgba(15,15,15,.94);
-  border-bottom: 1px solid rgba(214,173,96,.18);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  backdrop-filter: blur(12px);
-}
-.header-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: var(--header-height);
-  gap: 20px;
-}
-.logo-link { display: inline-flex; align-items: center; flex: 0 0 auto; }
-.logo { height: 46px; width: auto; display: block; }
-.desktop-menu { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
-.desktop-menu a {
-  color: var(--white);
-  text-decoration: none;
-  margin: 0 5px;
-  font-size: .82rem;
-  font-weight: 500;
-  transition: color .2s;
-  position: relative;
-}
-.desktop-menu a:hover, .desktop-menu a:focus-visible, .desktop-menu .lang-btn:hover { color: var(--gold); }
-.desktop-menu a::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: -6px;
-  width: 0; height: 1px;
-  background: var(--gold);
-  transition: width .2s ease;
-}
-.desktop-menu a:hover::after, .desktop-menu a:focus-visible::after { width: 100%; }
-.desktop-menu .lang-btn {
-  background: none; border: 1px solid rgba(214,173,96,.5);
-  border-radius: 20px; color: var(--white);
-  font-size: .82rem; padding: 9px 13px; cursor: pointer;
-}
-.language-controls { display: inline-flex; }
+  function toggleMenu() {
+    if (!mobileMenu || !hamburgerBtn) return;
+    const isOpen = mobileMenu.classList.toggle('active');
+    mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    hamburgerBtn.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    body.classList.toggle('menu-open', isOpen);
+  }
 
-.hamburger {
-  display: none; flex-direction: column; justify-content: center;
-  width: 42px; height: 42px; gap: 6px;
-  border: 1px solid rgba(214,173,96,.35); border-radius: 10px;
-  background: rgba(20,20,20,.8); cursor: pointer; padding: 9px;
-}
-.hamburger span {
-  display: block; width: 100%; height: 2px;
-  background: var(--gold); border-radius: 2px;
-  transition: transform .25s, opacity .2s;
-}
-.hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+  hamburgerBtn?.addEventListener('click', toggleMenu);
+  mobileMenu?.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
 
-.mobile-menu {
-  display: flex; visibility: hidden; opacity: 0; pointer-events: none;
-  position: fixed; inset: 0; z-index: 999;
-  background: rgba(8,8,8,.985);
-  flex-direction: column; justify-content: center; align-items: center;
-  padding: 80px 24px 30px;
-  transition: opacity .25s ease, visibility .25s ease;
-  overflow-y: auto;
-}
-.mobile-menu.active { visibility: visible; opacity: 1; pointer-events: auto; }
-.mobile-menu ul { list-style: none; padding: 0; margin: 0; text-align: center; width: 100%; }
-.mobile-menu li { margin: 17px 0; }
-.mobile-menu a, .lang-switch button {
-  color: var(--white); font-size: clamp(1rem, 3.8vw, 1.3rem);
-  text-decoration: none; background: none; border: none; cursor: pointer;
-}
-.mobile-menu a:hover, .mobile-menu a:focus-visible, .lang-switch button:hover { color: var(--gold); }
-.mobile-menu .lang-switch { margin-top: 30px; display: flex; justify-content: center; gap: 20px; }
+  // Анимация появления секций
+  const animatedSections = document.querySelectorAll('.fade-in-section');
 
-.hero {
-  background: var(--bg-black); min-height: min(850px, 92vh);
-  display: flex; align-items: center; position: relative; overflow: hidden;
-}
-.hero::before {
-  content: ""; position: absolute; width: 520px; height: 520px;
-  right: -170px; top: 8%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(214,173,96,.12), transparent 68%);
-  pointer-events: none;
-}
-.hero-container { display: flex; justify-content: space-between; align-items: center; gap: 50px; flex-wrap: wrap; position: relative; }
-.hero-text { flex: 1 1 420px; max-width: 570px; z-index: 2; padding: 55px 0; }
-.hero-logo { width: 94px; height: auto; margin-bottom: 24px; }
-.hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.4rem); font-weight: 800; color: var(--gold); line-height: 1.12; margin: 0 0 18px; letter-spacing: .01em; }
-.subtitle { font-size: clamp(1rem, 1.7vw, 1.25rem); line-height: 1.65; color: #ddd; margin: 0 0 32px; }
-.btn {
-  display: inline-flex; justify-content: center; align-items: center;
-  padding: 14px 30px; font-size: 1rem; border: none; border-radius: 37px;
-  font-weight: 600; color: var(--white); cursor: pointer;
-  background: #232323; box-shadow: 0 3px 20px rgba(214,173,96,.13);
-  transition: transform .2s, box-shadow .2s, filter .2s;
-  text-decoration: none; text-align: center;
-}
-.btn:hover { transform: translateY(-2px); box-shadow: 0 7px 25px rgba(214,173,96,.22); }
-.btn:active { transform: translateY(0); filter: brightness(.92); }
-.gold-gradient { background: var(--gold-gradient); color: var(--bg-black) !important; text-shadow: 0 1px 10px #0002; border: 1px solid var(--gold); }
-.hero-visual { flex: 1 1 350px; display: flex; justify-content: center; align-items: center; min-width: 0; }
-.nfc-mockup { max-width: 390px; width: min(100%, 390px); box-shadow: 0 10px 50px rgba(214,173,96,.18); border-radius: 24px; border: 2px solid var(--gold); background: rgba(38,28,10,.15); }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-section { padding: 78px 0 52px; border-bottom: 1px solid #222; scroll-margin-top: calc(var(--header-height) + 12px); }
-h2 { font-size: clamp(1.65rem, 3vw, 2.15rem); margin: 0 0 34px; color: var(--gold); font-weight: 700; letter-spacing: .01em; }
-h3, h4 { color: var(--gold-light); }
-p { line-height: 1.75; }
+    animatedSections.forEach(section => observer.observe(section));
+  } else {
+    animatedSections.forEach(section => section.classList.add('visible'));
+  }
 
-.about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
-.about-grid > article {
-  min-width: 0; background: rgba(30,25,16,.18);
-  border: 1px solid var(--gold); border-radius: 15px;
-  padding: 30px 22px; box-shadow: 0 5px 22px rgba(214,173,96,.05);
-}
-.about-grid h2 { font-size: 1.25rem; margin: 0 0 13px; color: var(--gold-light); }
-.about-grid p { margin: 0; color: #ddd; }
+  // Плавная прокрутка
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const href = link.getAttribute('href');
+      if (!href || href === '#') {
+        event.preventDefault();
+        return;
+      }
 
-.solutions .solution-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
-.solution-card {
-  min-width: 0; background: rgba(38,30,20,.2); padding: 28px 13px;
-  border-radius: 15px; text-align: center;
-  box-shadow: 0 2px 12px rgba(214,173,96,.07);
-  border: 1px solid rgba(214,173,96,.24);
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-.solution-card:hover { transform: translateY(-4px); border-color: var(--gold); box-shadow: 0 8px 24px rgba(214,173,96,.14); }
-.solution-icon { display: inline-block; width: 36px; height: 36px; border-radius: 50%; margin-bottom: 13px; background: var(--gold-gradient); box-shadow: 0 1px 10px rgba(214,173,96,.12); }
-.solution-card h3 { color: var(--gold-light); font-size: 1rem; margin: 0; overflow-wrap: anywhere; }
+      const target = document.querySelector(href);
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        closeMenu();
+      }
+    });
+  });
 
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.step { background: rgba(30,25,16,.17); border-radius: 15px; padding: 28px 20px 20px; border: 1px solid var(--gold); min-width: 0; }
-.step-number { width: 39px; height: 39px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.2rem; background: var(--bg-black); color: var(--gold); font-weight: 700; border: 2px solid var(--gold); margin-bottom: 14px; box-shadow: 0 1px 7px rgba(214,173,96,.16); }
-.step p { margin: 0; }
+  // Модальное окно
+  function openModal() {
+    if (!modal) return;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    body.classList.add('modal-open');
+    document.getElementById('orderName')?.focus();
+  }
 
-.adv-list { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
-.adv-item { padding: 16px 26px; border-radius: 35px; min-width: 180px; font-weight: 500; font-size: 1rem; background: rgba(38,30,20,.2); box-shadow: 0 1px 7px rgba(214,173,96,.06); text-align: center; }
-.gold-border { border: 1.2px solid var(--gold); }
-.audience-list { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
-.aud-item { padding: 15px 30px; border-radius: 30px; min-width: 130px; font-size: 1rem; font-weight: 600; background: var(--gold-gradient); color: #111; border: 1.5px solid var(--gold); text-align: center; box-shadow: 0 1px 7px rgba(214,173,96,.08); }
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    body.classList.remove('modal-open');
+  }
 
-.demo-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
-.demo-card { min-width: 0; background: rgba(38,30,20,.18); border-radius: 18px; padding: 0 0 18px; border: 1px solid var(--gold); box-shadow: 0 5px 20px rgba(214,173,96,.09); text-align: center; overflow: hidden; transition: transform .2s, box-shadow .2s; }
-.demo-card:hover { transform: translateY(-4px); box-shadow: 0 9px 25px rgba(214,173,96,.16); }
-.demo-card img { display: block; width: 100%; height: 190px; object-fit: cover; background: #17130d; }
-.demo-info { padding: 15px 12px 0; }
-.demo-info h4 { margin: 0 0 12px; }
-.demo-btn { margin-top: 2px; font-size: .95rem; padding: 9px 23px; }
+  document.querySelectorAll('a[href="#orderNfc"]').forEach(link => {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      openModal();
+    });
+  });
 
-.contacts-list { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
-.contacts-btn { min-width: 175px; font-size: 1.05rem; }
-.order-btn { border: 1.2px solid var(--gold); }
-.whatsapp-btn { background: linear-gradient(90deg,#25d366 30%,#b7f5ce 100%); color: #080808 !important; }
-.instagram-btn { background: linear-gradient(90deg,#833ab4 20%,#fd1d1d 80%,#fcb045 100%); color: #fff !important; }
+  modalClose?.addEventListener('click', closeModal);
 
-.modal {
-  display: flex; visibility: hidden; opacity: 0; pointer-events: none;
-  position: fixed; z-index: 1100; inset: 0;
-  background: rgba(15,14,13,.97); justify-content: center; align-items: center;
-  padding: 20px; transition: opacity .2s, visibility .2s;
-}
-.modal.active { visibility: visible; opacity: 1; pointer-events: auto; }
-.modal-content {
-  background: var(--bg-black); border-radius: 20px; padding: 42px 28px 30px;
-  border: 1.3px solid var(--gold); max-width: 420px; width: 100%;
-  max-height: min(90vh, 700px); overflow-y: auto; position: relative;
-  box-shadow: 0 12px 44px rgba(214,173,96,.17); color: var(--white); text-align: center;
-}
-.modal-content h3 { margin: 0 0 20px; }
-.modal-close { position: absolute; top: 10px; right: 17px; color: var(--gold-light); font-size: 2rem; line-height: 1; cursor: pointer; border: 0; background: none; }
-#orderForm input {
-  width: 100%; margin: 10px auto 14px; padding: 13px 14px;
-  border-radius: 10px; border: 1px solid var(--grey);
-  background: rgba(38,30,20,.35); color: var(--white); font-size: 1rem; display: block;
-}
-#orderForm input::placeholder { color: #aaa; }
-#orderForm input:focus { outline: 2px solid var(--gold-light); outline-offset: 1px; }
-#orderForm button { width: 100%; margin-top: 9px; }
-.order-status { min-height: 1.5em; color: var(--gold-light); font-size: .92rem; margin: 14px 0 0; }
-.order-status.error { color: #ff9b9b; }
+  modal?.addEventListener('click', event => {
+    if (event.target === modal) closeModal();
+  });
 
-footer { background: rgba(20,20,20,.96); border-top: 1px solid var(--gold); text-align: center; color: #999; font-size: .95rem; padding: 19px 0; }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeMenu();
+      closeModal();
+    }
+  });
 
-.fade-in-section { opacity: 0; transform: translateY(34px); transition: opacity .75s ease, transform .75s cubic-bezier(.23,1.03,.9,.82); }
-.fade-in-section.visible { opacity: 1; transform: none; }
-.gold-gradient-bg { background: var(--gold-gradient); color: #151008; }
-.gold-gradient-border { border: 2px solid var(--gold); background: var(--bg-black); color: var(--gold); }
+  // Переводы
+  const translations = {
+    ru: {
+      navAbout: 'О KAZ_NFC',
+      navSolutions: 'Наши решения',
+      navHow: 'Как это работает',
+      navAdvantages: 'Преимущества',
+      navAudience: 'Для кого',
+      navDemo: 'Демонстрация',
+      navContacts: 'Контакты',
+      heroTitle: 'Ваш бизнес. На одно касание ближе',
+      heroSubtitle: 'Современные цифровые NFC и QR решения для вашего заведения',
+      heroButton: 'Посмотреть возможности',
+      aboutTitle1: 'Что такое NFC?',
+      aboutText1: 'NFC — это технология беспроводной передачи данных между устройствами на коротких расстояниях. Просто поднесите телефон к табличке — и мгновенно получите нужную информацию.',
+      aboutTitle2: 'Как работает технология?',
+      aboutText2: 'В NFC-табличку встроен чип. Гость прикладывает смартфон или сканирует QR-код — открывается цифровая страница вашего заведения без приложения и лишних действий.',
+      aboutTitle3: 'Почему это удобно для бизнеса?',
+      aboutText3: 'Технологии KAZ_NFC дают быстрый и стильный способ показать меню, контакты, соцсети, собрать отзывы — всё одним касанием для клиента.',
+      solutionsTitle: 'Наши решения',
+      solutionNfc: 'NFC-таблички',
+      solutionQr: 'QR-коды',
+      solutionMenu: 'Меню',
+      solutionReviews: 'Отзывы',
+      solutionContacts: 'Контакты',
+      howTitle: 'Как это работает',
+      step1: 'Клиент подносит телефон к NFC-табличке или сканирует QR-код',
+      step2: 'На экране открывается цифровая страница',
+      step3: 'Посетитель выбирает интересующий раздел (меню, соцсети, Wi-Fi, отзывы)',
+      advantagesTitle: 'Преимущества',
+      adv1: 'Удобство для посетителей',
+      adv2: 'Современный имидж',
+      adv3: 'Быстрый доступ к информации',
+      adv4: 'Без скачивания приложений',
+      adv5: 'Информация всегда актуальна',
+      audienceTitle: 'Для кого?',
+      audCafe: 'Кафе',
+      audRestaurant: 'Рестораны',
+      audCanteen: 'Столовые',
+      audBarber: 'Барбершопы',
+      audBeauty: 'Салоны красоты',
+      audShop: 'Магазины',
+      demoTitle: 'Демонстрация',
+      demoMenu: 'Цифровое меню',
+      demoReviews: 'Отзывы клиентов',
+      openDemo: 'Открыть',
+      contactsTitle: 'Связаться с нами',
+      orderButton: 'Заказать NFC-табличку',
+      modalTitle: 'Заявка на NFC-табличку',
+      nameLabel: 'Ваше имя',
+      namePlaceholder: 'Ваше имя',
+      phoneLabel: 'Телефон для связи',
+      phonePlaceholder: 'Телефон для связи',
+      businessLabel: 'Название заведения',
+      businessPlaceholder: 'Название заведения',
+      sendRequest: 'Перейти в WhatsApp',
+      rights: 'Все права защищены.'
+    },
+    kk: {
+      navAbout: 'KAZ_NFC туралы',
+      navSolutions: 'Шешімдеріміз',
+      navHow: 'Қалай жұмыс істейді',
+      navAdvantages: 'Артықшылықтар',
+      navAudience: 'Кімдерге арналған',
+      navDemo: 'Демонстрация',
+      navContacts: 'Байланыс',
+      heroTitle: 'Сіздің бизнесіңіз. Бір жанасым жақын',
+      heroSubtitle: 'Сіздің мекемеңізге арналған заманауи NFC және QR шешімдері',
+      heroButton: 'Мүмкіндіктерді көру',
+      aboutTitle1: 'NFC дегеніміз не?',
+      aboutText1: 'NFC — құрылғылар арасында қысқа қашықтықта деректерді сымсыз жеткізу технологиясы. Телефонды тақтайшаға жақындатсаңыз, қажетті ақпарат бірден ашылады.',
+      aboutTitle2: 'Технология қалай жұмыс істейді?',
+      aboutText2: 'NFC тақтайшасының ішінде арнайы чип бар. Қонақ смартфонын жақындатады немесе QR-кодты сканерлейді — мекеменің цифрлық парақшасы ашылады.',
+      aboutTitle3: 'Бизнеске қандай пайдасы бар?',
+      aboutText3: 'KAZ_NFC мәзірді, байланыс деректерін және әлеуметтік желілерді көрсетуге, пікір жинауға көмектеседі.',
+      solutionsTitle: 'Шешімдеріміз',
+      solutionNfc: 'NFC тақтайшалары',
+      solutionQr: 'QR-кодтар',
+      solutionMenu: 'Мәзір',
+      solutionReviews: 'Пікірлер',
+      solutionContacts: 'Байланыс',
+      howTitle: 'Қалай жұмыс істейді',
+      step1: 'Клиент телефонды NFC тақтайшасына жақындатады немесе QR-кодты сканерлейді',
+      step2: 'Экранда цифрлық парақша ашылады',
+      step3: 'Келуші қажетті бөлімді таңдайды (мәзір, әлеуметтік желілер, Wi-Fi, пікірлер)',
+      advantagesTitle: 'Артықшылықтар',
+      adv1: 'Келушілерге ыңғайлы',
+      adv2: 'Заманауи имидж',
+      adv3: 'Ақпаратқа жылдам қол жеткізу',
+      adv4: 'Қосымша жүктеудің қажеті жоқ',
+      adv5: 'Ақпарат әрдайым өзекті',
+      audienceTitle: 'Кімдерге арналған?',
+      audCafe: 'Кафелер',
+      audRestaurant: 'Мейрамханалар',
+      audCanteen: 'Асханалар',
+      audBarber: 'Барбершоптар',
+      audBeauty: 'Сұлулық салондары',
+      audShop: 'Дүкендер',
+      demoTitle: 'Демонстрация',
+      demoMenu: 'Цифрлық мәзір',
+      demoReviews: 'Клиенттердің пікірлері',
+      openDemo: 'Ашу',
+      contactsTitle: 'Бізбен байланысыңыз',
+      orderButton: 'NFC тақтайшасына тапсырыс беру',
+      modalTitle: 'NFC тақтайшасына өтінім',
+      nameLabel: 'Атыңыз',
+      namePlaceholder: 'Атыңыз',
+      phoneLabel: 'Байланыс телефоны',
+      phonePlaceholder: 'Байланыс телефоны',
+      businessLabel: 'Мекеме атауы',
+      businessPlaceholder: 'Мекеме атауы',
+      sendRequest: 'WhatsApp-қа өту',
+      rights: 'Барлық құқықтар қорғалған.'
+    }
+  };
 
-.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
-img.image-error { object-fit: contain; padding: 18px; opacity: .75; }
+  let currentLanguage = localStorage.getItem('kazNfcLanguage') || 'ru';
 
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #1a1a1a; }
-::-webkit-scrollbar-thumb { background: #b88b43; border-radius: 4px; }
+  function setLanguage(language) {
+    if (!translations[language]) return;
+    currentLanguage = language;
+    document.documentElement.lang = language;
 
-@media (max-width: 1100px) {
-  .container { padding-left: 5vw; padding-right: 5vw; }
-  .desktop-menu { gap: 7px; }
-  .desktop-menu a { font-size: .76rem; margin: 0 2px; }
-  .solutions .solution-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 900px) {
-  :root { --header-height: 62px; }
-  .desktop-menu { display: none; }
-  .hamburger { display: flex; }
-  .hero { min-height: auto; }
-  .hero-container { flex-direction: column-reverse; text-align: center; gap: 12px; }
-  .hero-text { padding: 20px 0 60px; }
-  .hero-visual { width: 100%; margin-top: 38px; }
-  .hero-logo { width: 82px; }
-  .about-grid { grid-template-columns: 1fr; gap: 18px; }
-  .steps { grid-template-columns: 1fr; }
-  .demo-cards { grid-template-columns: minmax(0, 420px); justify-content: center; }
-}
-@media (max-width: 600px) {
-  .container { padding-left: 18px; padding-right: 18px; }
-  .header-container { min-height: 58px; }
-  .logo { height: 38px; }
-  section { padding: 62px 0 40px; }
-  .hero h1 { font-size: clamp(1.9rem, 9vw, 2.6rem); }
-  .subtitle { font-size: 1rem; }
-  .btn { padding: 12px 22px; font-size: .95rem; }
-  .solutions .solution-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
-  .solution-card { padding: 23px 9px; }
-  .adv-list { gap: 12px; }
-  .adv-item { width: 100%; }
-  .audience-list { gap: 10px; }
-  .aud-item { flex: 1 1 40%; min-width: 0; padding: 13px 12px; }
-  .contacts-list { flex-direction: column; align-items: stretch; }
-  .contacts-btn { width: 100%; }
-  .modal-content { padding: 42px 20px 24px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .fade-in-section { opacity: 1; transform: none; }
-}
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = element.dataset.i18n;
+      if (translations[language][key]) {
+        element.textContent = translations[language][key];
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+      const key = element.dataset.i18nPlaceholder;
+      if (translations[language][key]) {
+        element.placeholder = translations[language][key];
+      }
+    });
+
+    const switcher = document.getElementById('langSwitcher');
+    if (switcher) switcher.textContent = language === 'ru' ? 'Қазақша' : 'Русский';
+
+    const ruButton = document.getElementById('langRu');
+    const kkButton = document.getElementById('langKz');
+    if (ruButton) ruButton.setAttribute('aria-pressed', String(language === 'ru'));
+    if (kkButton) kkButton.setAttribute('aria-pressed', String(language === 'kk'));
+
+    localStorage.setItem('kazNfcLanguage', language);
+  }
+
+  document.getElementById('langSwitcher')?.addEventListener('click', () => {
+    setLanguage(currentLanguage === 'ru' ? 'kk' : 'ru');
+  });
+  document.getElementById('langRu')?.addEventListener('click', () => setLanguage('ru'));
+  document.getElementById('langKz')?.addEventListener('click', () => setLanguage('kk'));
+  setLanguage(currentLanguage);
+
+  // Ссылки на социальные сети
+  const whatsappContact = document.getElementById('whatsappContact');
+  const instagramContact = document.getElementById('instagramContact');
+
+  function getWhatsAppUrl() {
+    const number = KAZ_NFC_CONFIG.whatsappNumber.replace(/\D/g, '');
+    return /^\d{10,15}$/.test(number) ? `https://wa.me/${number}` : null;
+  }
+
+  whatsappContact?.addEventListener('click', event => {
+    const url = getWhatsAppUrl();
+    if (!url) {
+      event.preventDefault();
+      alert('Сначала укажите номер WhatsApp в настройках сайта.');
+    } else {
+      whatsappContact.href = url;
+    }
+  });
+
+  instagramContact?.addEventListener('click', event => {
+    const url = KAZ_NFC_CONFIG.instagramUrl;
+    if (!url || url.includes('yourprofile')) {
+      event.preventDefault();
+      alert('Сначала укажите ссылку Instagram в настройках сайта.');
+    } else {
+      instagramContact.href = url;
+    }
+  });
+
+  // Форма заказа
+  orderForm?.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const number = getWhatsAppUrl();
+    if (!number) {
+      orderStatus.textContent = 'Сначала укажите номер WhatsApp в настройках сайта.';
+      orderStatus.classList.add('error');
+      return;
+    }
+
+    const formData = new FormData(orderForm);
+    const name = String(formData.get('name') || '').trim();
+    const phone = String(formData.get('phone') || '').trim();
+    const business = String(formData.get('business') || '').trim();
+
+    if (!name || !phone || !business) {
+      orderStatus.textContent = 'Заполните все поля формы.';
+      orderStatus.classList.add('error');
+      return;
+    }
+
+    const message = [
+      'Здравствуйте! Хочу заказать NFC-табличку.',
+      `Имя: ${name}`,
+      `Телефон: ${phone}`,
+      `Заведение: ${business}`
+    ].join('\n');
+
+    const url = `${number}?text=${encodeURIComponent(message)}`;
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+
+    if (opened) {
+      orderStatus.classList.remove('error');
+      orderStatus.textContent = 'WhatsApp открыт. Нажмите «Отправить» в WhatsApp, чтобы отправить заявку.';
+    } else {
+      orderStatus.classList.add('error');
+      orderStatus.textContent = 'Не удалось открыть WhatsApp. Проверьте настройки браузера.';
+    }
+  });
+
+  // Текущий год
+  const year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Ошибки изображений
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => {
+      img.classList.add('image-error');
+      if (img.dataset.fallbackAlt) img.alt = img.dataset.fallbackAlt;
+    });
+  });
+
+  console.log('KAZ_NFC: сайт загружен.');
+});

@@ -1,6 +1,6 @@
 const KAZ_NFC_CONFIG = {
-  whatsappNumber: 'УКАЖИТЕ_НОМЕР',
-  instagramUrl: 'https://instagram.com/yourprofile'
+  whatsappNumber: '77477771452',
+  instagramUrl: 'https://www.instagram.com/kaz_nfc/'
 };
 
 document.addEventListener('DOMContentLoaded', () => {

@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>KAZ_NFC | Multilink</title>
+<meta name="description" content="Все цифровые возможности KAZ_NFC в одном месте.">
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #080808;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 35px 18px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  animation: appear 1s ease;
+}
+
+.logo {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+
+h1 {
+  color: #D6AD60;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  color: #aaa;
+  font-size: 13px;
+  margin-top: 12px;
+  line-height: 1.7;
+}
+
+.line {
+  width: 65px;
+  height: 2px;
+  background: #D6AD60;
+  margin: 25px auto;
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.link {
+  display: block;
+  padding: 18px;
+  border: 1px solid #D6AD60;
+  border-radius: 12px;
+  color: #D6AD60;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .3s;
+  background: #111;
+}
+
+.link:hover {
+  background: #D6AD60;
+  color: #080808;
+  transform: translateY(-3px);
+}
+
+.primary {
+  background: #D6AD60;
+  color: #080808;
+}
+
+.primary:hover {
+  background: #FFD387;
+}
+
+.footer {
+  margin-top: 35px;
+  color: #666;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.footer span {
+  color: #D6AD60;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <img src="assets/logo.svg"
+       alt="KAZ_NFC Logo"
+       class="logo"
+       onerror="this.style.display='none'">
+
+  <h1>KAZ_NFC</h1>
+
+  <p class="subtitle">
+    Ваш бизнес.<br>
+    На одно касание ближе.
+  </p>
+
+  <div class="line"></div>
+
+  <div class="links">
+
+    <a class="link primary"
+       href="https://www.instagram.com/kaz_nfc/"
+       target="_blank">
+       📸 INSTAGRAM
+    </a>
+
+    <a class="link"
+       href="https://wa.me/77477771452"
+       target="_blank">
+       💬 WHATSAPP
+    </a>
+
+    <a class="link"
+       href="https://kaisarrkapann-ship-it.github.io/KAZ_NFC/"
+       target="_blank">
+       🌐 НАШ САЙТ
+    </a>
+
+    <a class="link"
+       href="https://kaisarrkapann-ship-it.github.io/vostok/"
+       target="_blank">
+       🍽️ ДЕМО ЦИФРОВОГО МЕНЮ
+    </a>
+
+  </div>
+
+  <div class="footer">
+    <span>KAZ_NFC</span><br>
+    Digital NFC Solutions<br>
+    © 2026
+  </div>
+
+</main>
+</body>
+</html>
